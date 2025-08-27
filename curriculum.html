@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BBA Curriculum — Industry Fit, Careers & Enhancements</title>
+  <style>
+    :root {
+      --bg: #0f1226;
+      --panel: #161a36;
+      --card: #1b214a;
+      --text: #eaf0ff;
+      --muted: #b9c2ff;
+      --accent1: #8a5cf6;  /* purple */
+      --accent2: #00d2ff;  /* cyan */
+      --accent3: #ff7aa2;  /* pink */
+      --accent4: #ffcf5c;  /* gold */
+      --success: #2dd4bf;
+      --danger: #fb7185;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 100% -20%, rgba(138,92,246,.35), transparent 60%),
+                 radial-gradient(800px 600px at -10% 10%, rgba(0,210,255,.18), transparent 60%),
+                 var(--bg);
+      line-height: 1.55;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 60;
+      background: linear-gradient(90deg, rgba(21,27,58,.85), rgba(16,21,48,.85));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 12px 20px;
+    }
+    .brand {
+      font-weight: 800; letter-spacing: .4px; font-size: 18px;
+      background: linear-gradient(90deg, var(--accent4), var(--accent2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nav a { color: var(--muted); text-decoration: none; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+    .nav a:hover { color: white; background: rgba(255,255,255,.08); }
+    .spacer { flex: 1; }
+
+    /* Hero */
+    .hero { max-width: 1200px; margin: 32px auto 0; padding: 32px 20px 8px; }
+    .hero-box {
+      background: linear-gradient(145deg, rgba(27,33,74,.85), rgba(22,26,54,.95));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow);
+      padding: 32px; position: relative; overflow: hidden;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.4vw, 42px); }
+    .hero p { margin: 0; color: var(--muted); max-width: 75ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip { padding: 8px 12px; border-radius: 9999px; font-size: 12px; font-weight: 700; letter-spacing: .3px; color: #0f1226; }
+    .c1 { background: var(--accent4); }
+    .c2 { background: var(--accent2); }
+    .c3 { background: var(--success); }
+    .c4 { background: var(--accent3); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; max-width: 1200px; margin: 24px auto; padding: 0 20px 40px; }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(27,33,74,.85), rgba(27,33,74,.65)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 22px; }
+    .card h2 { margin-top: 0; font-size: 22px; }
+
+    @media (min-width: 900px) {
+      .half { grid-column: span 6; }
+      .third { grid-column: span 4; }
+      .two { grid-column: span 8; }
+    }
+
+    /* Accordion */
+    details { background: rgba(0,0,0,.15); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-md); padding: 14px 16px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    details[open] { background: rgba(0,0,0,.22); }
+
+    /* List styles */
+    ul { padding-left: 18px; }
+    .bullet { list-style: none; padding-left: 0; }
+    .bullet li { position: relative; margin-left: 0; padding-left: 28px; margin-bottom: 10px; }
+    .bullet li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 3px; background: linear-gradient(135deg, var(--accent1), var(--accent3)); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+
+    /* Table */
+    .table-wrap { overflow: auto; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,.08); }
+    table { width: 100%; border-collapse: collapse; background: rgba(17,22,48,.65); }
+    th, td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+    th { text-align: left; background: linear-gradient(90deg, rgba(138,92,246,.35), rgba(0,210,255,.25)); }
+    tr:hover td { background: rgba(255,255,255,.05); }
+
+    /* Footer */
+    .footer { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; color: var(--muted); }
+
+    /* Buttons */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn { appearance: none; border: none; color: #0f1226; font-weight: 800; padding: 10px 14px; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent4), var(--accent2)); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.2); }
+
+    /* Back to top */
+    #toTop { position: fixed; right: 16px; bottom: 16px; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent2), var(--accent1)); color: #0f1226; font-weight: 900; cursor: pointer; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: .25s ease; }
+    #toTop.show { opacity: 1; transform: translateY(0); }
+
+    .tag { display: inline-block; margin: 4px 6px 0 0; padding: 6px 10px; border-radius: 9999px; font-size: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">BBA Curriculum Analysis</div>
+      <a href="#intro">Introduction</a>
+      <a href="#alignment">Industry Fit</a>
+      <a href="#careers">Career Pathways</a>
+      <a href="#gaps">Gaps</a>
+      <a href="#prospects">Prospects</a>
+      <a href="#recommendations">Add‑ons</a>
+      <a href="#table">Snapshot</a>
+      <a href="#conclusion">Conclusion</a>
+      <div class="spacer"></div>
+      <button class="btn btn-outline" id="printBtn" title="Save as PDF">⇩ Export</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="intro">
+    <div class="hero-box">
+      <h1>BBA Programs: Industry Alignment, Careers & Future-Ready Enhancements</h1>
+      <p>This website summarizes a research-style analysis of BBA curricula (Chitkara University & LPU): their fit with industry standards, potential job roles, existing gaps, future prospects, and actionable add-ons to help graduates prosper.</p>
+      <div class="chips">
+        <span class="chip c1">Core Business</span>
+        <span class="chip c2">AI & FinTech</span>
+        <span class="chip c3">Experiential Learning</span>
+        <span class="chip c4">Sustainability</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="#alignment">Explore Analysis ↓</a>
+        <a class="btn btn-outline" href="#recommendations">See Add‑ons</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT GRID -->
+  <main class="grid">
+    <section class="card half" id="alignment">
+      <h2>Alignment with Industry Standards</h2>
+      <p>
+        The curricula provide strong grounding in <strong>core business areas</strong> (management, finance, marketing, HR) and integrate <strong>emerging domains</strong> such as analytics, artificial intelligence, and financial technology. Partnerships (e.g., EY, Deloitte, IMA, NSE) and experiential learning (projects, internships, exchange) enhance industry readiness.
+      </p>
+      <details>
+        <summary>Highlights</summary>
+        <ul class="bullet">
+          <li>Core disciplines mapped to employer expectations for BBA graduates.</li>
+          <li>Specializations in Data/AI, FinTech, Retail, and Supply Chain.</li>
+          <li>Certification pathways and industry tie‑ups elevate credibility.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card half" id="careers">
+      <h2>Career Pathways</h2>
+      <p>Representative roles across traditional and emerging sectors:</p>
+      <ul class="bullet">
+        <li><strong>General:</strong> Business Analyst, HR Associate, Management Trainee.</li>
+        <li><strong>Analytics & AI:</strong> Data Analyst, BI Analyst, Operations Analyst.</li>
+        <li><strong>FinTech:</strong> Risk Analyst, Digital Banking Officer, Blockchain/AI Consultant.</li>
+        <li><strong>Retail & Supply Chain:</strong> Category Manager, Logistics Coordinator.</li>
+        <li><strong>Finance & Accounting:</strong> FP&A Associate, Corporate Finance Officer, Audit Specialist.</li>
+      </ul>
+      <div>
+        <span class="tag">Consulting</span>
+        <span class="tag">Banking/FinServ</span>
+        <span class="tag">E‑commerce</span>
+        <span class="tag">Manufacturing</span>
+        <span class="tag">Startups</span>
+      </div>
+    </section>
+
+    <section class="card two" id="gaps">
+      <h2>Identified Gaps</h2>
+      <ul class="bullet">
+        <li><strong>Technical depth:</strong> Limited advanced programming/quant modelling versus STEM programs.</li>
+        <li><strong>Soft skills:</strong> Insufficient structured training in negotiation, leadership, critical thinking.</li>
+        <li><strong>Global benchmarking:</strong> Fewer consulting labs, incubator projects, extended internships.</li>
+        <li><strong>Sustainability/ESG:</strong> Minimal coverage of ESG, green finance, sustainable supply chains.</li>
+        <li><strong>Placement orientation:</strong> Scope to systematize case competitions, simulations, mentoring.</li>
+      </ul>
+    </section>
+
+    <section class="card third" id="prospects">
+      <h2>Future Prospects</h2>
+      <ul class="bullet">
+        <li>Growth in <strong>digital transformation</strong> roles across sectors.</li>
+        <li>Cross‑disciplinary careers via liberal education pathways.</li>
+        <li>Global finance opportunities through certification tie‑ups.</li>
+        <li>Strong pipeline for <strong>entrepreneurship</strong> in fintech, logistics‑tech, e‑commerce.</li>
+        <li>Emerging demand for <strong>ESG & sustainability</strong> specialists.</li>
+      </ul>
+    </section>
+
+    <section class="card two" id="recommendations">
+      <h2>Recommended Add‑ons (to Help Graduates Prosper)</h2>
+      <ul class="bullet">
+        <li><strong>Sustainability & ESG:</strong> Modules on ESG, green finance, sustainable supply chains.</li>
+        <li><strong>Advanced Digital Tools:</strong> Power BI, Tableau, SAP/ERP, cybersecurity, RPA.</li>
+        <li><strong>Soft Skills & Leadership:</strong> Negotiation, decision‑making, cross‑cultural leadership; case comps & leadership labs.</li>
+        <li><strong>Global Exposure:</strong> International internships, global business law, cross‑border projects.</li>
+        <li><strong>Entrepreneurship Labs:</strong> Design thinking, incubation, mentor networks, investor days.</li>
+        <li><strong>Certifications:</strong> Structured pathways for CFA, CMA, PMP, Lean Six Sigma, Google Analytics.</li>
+        <li><strong>Capstone Consultancy:</strong> Live industry projects replacing/augmenting dissertations.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="table">
+      <h2>Comparative Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Current Focus</th>
+              <th>Proposed Add‑ons</th>
+              <th>Expected Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core business + emerging tech</td>
+              <td>ESG, sustainability, green finance</td>
+              <td>Global relevance; CSR/ESG careers</td>
+            </tr>
+            <tr>
+              <td>Introductory AI & analytics</td>
+              <td>Tableau, Power BI, SAP, RPA</td>
+              <td>Stronger digital career readiness</td>
+            </tr>
+            <tr>
+              <td>Basic communication modules</td>
+              <td>Leadership & negotiation labs</td>
+              <td>Managerial preparedness</td>
+            </tr>
+            <tr>
+              <td>Optional exchange</td>
+              <td>Global immersion projects & law</td>
+              <td>Cross‑border opportunities</td>
+            </tr>
+            <tr>
+              <td>Research‑style dissertation</td>
+              <td>Live consulting capstones</td>
+              <td>Real‑world problem‑solving</td>
+            </tr>
+            <tr>
+              <td>Selective certifications</td>
+              <td>CFA, CMA, PMP, Six Sigma, Google certs</td>
+              <td>Recruiter credibility; faster ramp‑up</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="conclusion">
+      <h2>Conclusion</h2>
+      <p>
+        The analyzed curricula align well with industry expectations through core business foundations, specializations (AI/FinTech/Supply Chain/Retail), and experiential learning. To elevate global competitiveness and long‑term prosperity, programs should embed sustainability education, advanced digital tooling and certifications, leadership development, deeper global immersion, and live consultancy capstones.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 BBA Curriculum Analysis • Designed for research‑style presentation.</small>
+  </footer>
+
+  <button id="toTop" title="Back to top">↑</button>
+
+  <script>
+    // Print / Export
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // Back to top visibility
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      if (window.scrollY > 400) { toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    };
+    window.addEventListener('scroll', onScroll);
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Add anchor offset for sticky nav (smooth hash navigation fix)
+    const links = document.querySelectorAll('.nav a[href^="#"]');
+    links.forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 74; // nav height offset
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      history.pushState({}, "", `#${id}`);
+    }));
+  </script>
+</body>
+</html>
